@@ -6,8 +6,12 @@ import 'package:mvvm_app/data/repositories/productos_repository.dart';
 import 'package:mvvm_app/domain/models/producto.dart';
 
 class ProductosViewModel extends ChangeNotifier {
-  ProductosViewModel(this._repository) {
-    _suscripcion = _repository.observar().listen(
+    ProductosViewModel(this._repository, {String? uid}) {
+      final flujo = uid == null
+          ? _repository.observar()
+          : _repository.observarPorDueno(uid);
+
+      _suscripcion = flujo.listen(
       (lista) {
         productos = lista;
         _notificar();
