@@ -14,6 +14,14 @@ class ProductosRepository {
     );
   }
 
+  Stream<List<Producto>> observarPorDueno(String uid) {
+    return _service.observarPorDueno(uid).map(
+      (resultado) => [
+        for (final doc in resultado.docs) Producto.fromDoc(doc),
+      ],
+    );
+  }
+
   Future<void> agregar(String nombre, int precio) {
     return proteger(
       () => _service.agregar({

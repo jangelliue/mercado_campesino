@@ -7,6 +7,10 @@ class ProductosService {
     return _coleccion.snapshots();
   }
 
+  Stream<QuerySnapshot<Map<String, dynamic>>> observarPorDueno(String uid) {
+    return _coleccion.where('duenoId', isEqualTo: uid).snapshots();
+  }
+
   Future<void> agregar(Map<String, dynamic> datos) => _coleccion.add(datos);
 
   Future<void> actualizar(String id, Map<String, dynamic> datos) {
