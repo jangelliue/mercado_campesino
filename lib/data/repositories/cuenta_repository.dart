@@ -9,7 +9,9 @@ class CuentaRepository {
 
   Stream<Usuario?> sesion() {
     return _service.sesion().map(
-      (user) => user == null ? null : Usuario(user.email ?? ''),
+      (user) => user == null
+          ? null
+          : Usuario(user.email ?? '', uid: user.uid),
     );
   }
 
