@@ -25,24 +25,24 @@ class Producto {
   final String descripcion;
 
   factory Producto.fromDoc(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
-    final datos = doc.data();
+      DocumentSnapshot<Map<String, dynamic>> doc,
+    ) {
+      final datos = doc.data();
 
-    if (datos == null) {
-      throw StateError('El documento ${doc.id} no tiene datos.');
+      if (datos == null) {
+        throw StateError('El documento ${doc.id} no tiene datos.');
+      }
+
+      return Producto(
+        id: doc.id,
+        nombre: datos['nombre'] as String,
+        precio: datos['precio'] as int,
+        disponible: datos['disponible'] as bool,
+        pendiente: doc.metadata.hasPendingWrites,
+        duenoId: datos['duenoId'] as String?,
+        unidad: datos['unidad'] as String? ?? '',
+        stock: datos['stock'] as int? ?? 0,
+        descripcion: datos['descripcion'] as String? ?? '',
+      );
     }
-
-    return Producto(
-      id: doc.id,
-      nombre: datos['nombre'] as String,
-      precio: datos['precio'] as int,
-      disponible: datos['disponible'] as bool,
-      pendiente: doc.metadata.hasPendingWrites,
-      duenoId: datos['duenoId'] as String?,
-      unidad: datos['unidad'] as String? ?? '',
-      stock: datos['stock'] as int? ?? 0,
-      descripcion: datos['descripcion'] as String? ?? '',
-    );
   }
-}
